@@ -6,7 +6,7 @@
 
 services:
   configurator:
-    image: jcs360/labspace-configurator:v0.25.2
+    image: sensation360/labspace-configurator:v0.25.2
     use_api_socket: true
     labels:
       - "version=1.1.1"
@@ -17,7 +17,7 @@ services:
       - labspace-support:/etc/labspace-support
 
   interface:
-    image: jcs360/labspace-interface:v0.25.2
+    image: sensation360/labspace-interface:v0.25.2
     labels:
       - "version=1.1.1"
     ports:
@@ -47,7 +47,7 @@ services:
     restart: unless-stopped
 
   workspace:
-    image: jcs360/labspace-workspace-node:latest
+    image: sensation360/labspace-workspace-node:latest
     labels:
       - "version=1.1.1"
     depends_on:
@@ -79,7 +79,7 @@ services:
 
 
   host-republisher:
-    image: jcs360/labspace-host-port-republisher:v0.25.2
+    image: sensation360/labspace-host-port-republisher:v0.25.2
     labels:
       - "version=1.1.1"
     pull_policy: always
@@ -94,7 +94,7 @@ services:
       - socket-proxy
 
   workspace-cleaner:
-    image: jcs360/labspace-cleaner:v0.25.2
+    image: sensation360/labspace-cleaner:v0.25.2
     labels:
       - "version=1.1.1"
     pull_policy: always
@@ -106,7 +106,7 @@ services:
       - socket-proxy
 
   socket-proxy:
-    image: jcs360/docker-socket-proxy:v1.3.1
+    image: sensation360/docker-socket-proxy:v1.3.1
     labels:
       - "version=1.1.1"
     volumes:
@@ -203,7 +203,7 @@ services:
       OPENAI_MODEL: ai/smollm2:135M-Q2_K
 
   visual-chatbot:
-    image: jcs360/visual-chatbot:latest
+    image: sensation360/visual-chatbot:latest
     labels:
       - "version=1.1.1"
     use_api_socket: true
